@@ -24,6 +24,7 @@ if [[ ! -f /etc/apt/keyrings/docker.gpg ]]; then
   chmod a+r /etc/apt/keyrings/docker.gpg
 fi
 
+# shellcheck source=/dev/null
 . /etc/os-release
 cat >/etc/apt/sources.list.d/docker.list <<EOF
 deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu ${VERSION_CODENAME} stable
